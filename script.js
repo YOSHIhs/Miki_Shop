@@ -69,5 +69,24 @@
     initVisitorCounter();
   });
 })();
+// ดึงค่าจำนวนครั้งที่เข้าชมจาก localStorage
+let count = localStorage.getItem("visits");
+
+// ถ้ายังไม่มีค่า ให้เริ่มจาก 0
+if (count === null) {
+    count = 0;
+} else {
+    count = parseInt(count);
+}
+
+// เพิ่มจำนวนครั้ง
+count++;
+
+// บันทึกกลับไปใน localStorage
+localStorage.setItem("visits", count);
+
+// แสดงผลในหน้าเว็บ
+document.getElementById("counter").innerText = 
+    "ผู้เข้าชม " + count + " ครั้ง";
 
 
